@@ -121,8 +121,9 @@ function calculatePrice() {
 
   // Mesafe ve fiyat hesapla
   const distance = StorageManager.getDistance(country);
+  const temperatureType = document.getElementById('temperatureType').value;
+  const totalPrice = Utils.calculatePrice(distance, containerSize, temperatureType);
   const pricePerKm = Utils.getContainerPrice(containerSize);
-  const totalPrice = distance * pricePerKm;
   const deliveryDays = Utils.calculateDeliveryDays(distance);
 
   // Sonuçları göster
@@ -153,7 +154,7 @@ function createShipment(e) {
   // Hesaplamalar
   const distance = StorageManager.getDistance(country);
   const pricePerKm = Utils.getContainerPrice(containerSize);
-  const totalPrice = distance * pricePerKm;
+  const totalPrice = Utils.calculatePrice(distance, containerSize, temperatureType);
   const deliveryDays = Utils.calculateDeliveryDays(distance);
 
   // Yeni gönderi objesi

@@ -62,6 +62,23 @@ const Utils = {
     return prices[size] || 0;
   },
 
+  // Konteyner tip faktörü al (sıcaklık tipine göre)
+  getContainerTypeFactor(temperatureType) {
+    const factors = {
+      'Cold': 1.2,    // Soğuk ürünler %20 daha pahalı
+      'Normal': 1.0,  // Normal ürünler standart
+      'Hot': 1.1       // Sıcak ürünler %10 daha pahalı
+    };
+    return factors[temperatureType] || 1.0;
+  },
+
+  // Fiyat hesaplama (base_rate × distance × container_type_factor)
+  calculatePrice(distance, containerSize, temperatureType) {
+    const baseRate = this.getContainerPrice(containerSize);
+    const typeFactor = this.getContainerTypeFactor(temperatureType);
+    return Math.round(baseRate * distance * typeFactor);
+  },
+
   // Konteyner kapasitesi al
   getContainerCapacity(size) {
     const capacities = {

@@ -305,7 +305,11 @@ body {
     border-radius: var(--radius-lg);
     width: 90%;
     max-width: 500px;
+    max-height: 90vh;
     box-shadow: var(--shadow-xl);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 .modal-header {
@@ -314,6 +318,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .modal-header h3 {
@@ -335,6 +340,9 @@ body {
 
 .modal-body {
     padding: var(--spacing-lg);
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
 }
 
 .modal-footer {
@@ -343,6 +351,7 @@ body {
     display: flex;
     justify-content: flex-end;
     gap: var(--spacing-md);
+    flex-shrink: 0;
 }
 
 /* ===== RESPONSIVE ===== */
@@ -415,6 +424,133 @@ body {
     }
 }
 
+/* ===== FINANCIAL CHARTS ===== */
+.financial-chart-item {
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.financial-chart-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.financial-chart-label {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+    font-size: 0.95rem;
+}
+
+.financial-chart-bars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.financial-chart-bar-group {
+    display: grid;
+    grid-template-columns: 80px 1fr 120px;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.financial-chart-bar-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.financial-chart-bar {
+    width: 100%;
+    height: 24px;
+    background: var(--gray-200);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+}
+
+.financial-chart-bar-fill {
+    height: 100%;
+    transition: width 0.8s ease;
+    border-radius: var(--radius-md);
+}
+
+.financial-chart-bar-fill.revenue {
+    background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+}
+
+.financial-chart-bar-fill.expense {
+    background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+}
+
+.financial-chart-bar-fill.profit {
+    background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.financial-chart-bar-value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+}
+
+/* Expense Category Chart */
+.expense-category-item {
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.expense-category-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.expense-category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.expense-category-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.expense-category-amount {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.expense-category-bar {
+    width: 100%;
+    height: 28px;
+    background: var(--gray-200);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: var(--spacing-xs);
+}
+
+.expense-category-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%);
+    transition: width 0.8s ease;
+    border-radius: var(--radius-md);
+}
+
+.expense-category-percent {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
 /* ===== TABLE RESPONSIVE ===== */
 @media (max-width: 768px) {
     .table {
@@ -424,5 +560,14 @@ body {
     .table th,
     .table td {
         padding: var(--spacing-sm);
+    }
+
+    .financial-chart-bar-group {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xs);
+    }
+
+    .financial-chart-bar-value {
+        text-align: left;
     }
 }

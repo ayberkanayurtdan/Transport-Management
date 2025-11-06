@@ -86,6 +86,9 @@
       "status": "Ready",
       "shipments": ["SHP001", "SHP003"],
       "assignedVehicle": null,
+      "destinationCountry": "Germany",
+      "distance": 2061,
+      "transportMode": null,
       "createdDate": "2025-10-20T08:00:00"
     },
     {
@@ -100,7 +103,27 @@
       "status": "In Transit",
       "shipments": ["SHP002"],
       "assignedVehicle": "S001",
+      "destinationCountry": "France",
+      "distance": 2460,
+      "transportMode": "Sea",
       "createdDate": "2025-10-18T10:00:00"
+    },
+    {
+      "id": "CNT003",
+      "containerType": "Small-Hot",
+      "size": "Small",
+      "temperatureType": "Hot",
+      "capacity": 2000,
+      "currentLoad": 350,
+      "remainingCapacity": 1650,
+      "utilizationRate": 18,
+      "status": "Delivered",
+      "shipments": ["SHP006"],
+      "assignedVehicle": null,
+      "destinationCountry": "Greece",
+      "distance": 415,
+      "transportMode": "Road",
+      "createdDate": "2025-10-15T08:00:00"
     }
   ],
   "containerStatistics": {

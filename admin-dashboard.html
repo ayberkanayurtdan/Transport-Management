@@ -38,6 +38,10 @@
                 <span class="nav-icon">📈</span>
                 <span class="nav-text">Envanter</span>
             </a>
+            <a href="#" class="nav-item" data-page="reports">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Raporlar</span>
+            </a>
         </nav>
         <div class="sidebar-footer">
             <button class="btn btn-secondary btn-sm" id="logoutBtn" style="width: 100%;">Çıkış Yap</button>
@@ -441,18 +445,39 @@
                         <button class="modal-close" onclick="closeAssignModal()">×</button>
                     </div>
                     <div class="modal-body">
-                        <p>Seçili araca atanacak konteyneri seçin:</p>
-                        <select class="form-control" id="containerSelect" style="margin-bottom: 20px;">
-                            <option value="">Konteyner seçiniz...</option>
-                        </select>
+                        <p><strong>ÖNEMLİ:</strong> Her konteyner hem bir gemiye hem bir kamyona atanmalıdır. Gemi yolun %70'ini, kamyon %30'unu götürecektir.</p>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label class="form-label">Gemi Seçin (Zorunlu):</label>
+                            <select class="form-control" id="shipSelect" style="margin-bottom: 20px;">
+                                <option value="">Gemi seçiniz...</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label class="form-label">Kamyon Seçin (Zorunlu):</label>
+                            <select class="form-control" id="truckSelect" style="margin-bottom: 20px;">
+                                <option value="">Kamyon seçiniz...</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label class="form-label">Konteyner Seçin:</label>
+                            <select class="form-control" id="containerSelect" style="margin-bottom: 20px;">
+                                <option value="">Konteyner seçiniz...</option>
+                            </select>
+                        </div>
                         
                         <div id="selectedContainerInfo" style="display: none; padding: 15px; background: var(--gray-100); border-radius: var(--radius-md); margin-bottom: 20px;">
                             <!-- Container info will be shown here -->
                         </div>
 
                         <div>
-                            <label class="form-label">Mesafe (km)</label>
-                            <input type="number" class="form-control" id="tripDistance" placeholder="Örn: 2000" min="1">
+                            <label class="form-label">Toplam Mesafe (km)</label>
+                            <input type="number" class="form-control" id="tripDistance" placeholder="Ülkeye göre otomatik hesaplanır" min="1" readonly>
+                            <small style="color: var(--text-secondary); margin-top: 5px; display: block;">
+                                Gemi: %70 mesafe | Kamyon: %30 mesafe
+                            </small>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -465,29 +490,333 @@
 
         <!-- Financial Page -->
         <div class="page" id="financialPage">
+            <!-- Financial Summary Cards -->
+            <div class="stats-grid grid grid-4">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Toplam Gelir</span>
+                        <span class="stat-icon">💰</span>
+                    </div>
+                    <div class="stat-value" id="financialTotalRevenue">₺0</div>
+                    <div class="stat-change positive">Son güncelleme</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Toplam Gider</span>
+                        <span class="stat-icon">💸</span>
+                    </div>
+                    <div class="stat-value" id="financialTotalExpenses">₺0</div>
+                    <div class="stat-change">Filo + Diğer</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Net Gelir</span>
+                        <span class="stat-icon">📊</span>
+                    </div>
+                    <div class="stat-value" id="financialNetIncome">₺0</div>
+                    <div class="stat-change positive">Vergi öncesi</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Net Kar</span>
+                        <span class="stat-icon">📈</span>
+                    </div>
+                    <div class="stat-value" id="financialNetProfit">₺0</div>
+                    <div class="stat-change positive">Vergi sonrası</div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Aylık Gelir & Gider Trendi</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container" id="monthlyTrendChart">
+                            <!-- Will be filled by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Gider Kategorileri</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container" id="expenseCategoryChart">
+                            <!-- Will be filled by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expenses Table -->
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">Finansal Raporlar</h3>
+                    <h3 class="card-title">Gider Detayları</h3>
                 </div>
                 <div class="card-body">
-                    <p>Finansal raporlar buraya gelecek...</p>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Kategori</th>
+                                <th>Açıklama</th>
+                                <th>Tutar</th>
+                                <th>Tarih</th>
+                                <th>Araç ID</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expensesTableBody">
+                            <!-- Will be filled by JS -->
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
 
         <!-- Inventory Page -->
         <div class="page" id="inventoryPage">
+            <!-- Temperature Type Statistics Cards -->
+            <div class="stats-grid grid grid-3">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">❄️ Soğuk Ürünler</span>
+                        <span class="stat-icon">❄️</span>
+                    </div>
+                    <div class="stat-value" id="coldTotalWeight">0 kg</div>
+                    <div class="stat-change" id="coldStats">0 gönderi</div>
+                    <div style="margin-top: var(--spacing-sm); font-size: 0.85rem; color: var(--text-secondary);">
+                        Ortalama: <strong id="coldAvgWeight">0 kg</strong> | 
+                        Gelir: <strong id="coldRevenue">₺0</strong>
+                    </div>
+                    <div id="coldStockAlert" style="margin-top: var(--spacing-sm); display: none;">
+                        <!-- Low stock alert will appear here -->
+                    </div>
+                    <div style="margin-top: var(--spacing-xs); font-size: 0.85rem; color: var(--text-secondary);">
+                        Kalan Stok: <strong id="coldRemainingStock">0 kg</strong> | 
+                        Min. Stok: <strong id="coldMinStock">0 kg</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">📦 Normal Ürünler</span>
+                        <span class="stat-icon">📦</span>
+                    </div>
+                    <div class="stat-value" id="normalTotalWeight">0 kg</div>
+                    <div class="stat-change" id="normalStats">0 gönderi</div>
+                    <div style="margin-top: var(--spacing-sm); font-size: 0.85rem; color: var(--text-secondary);">
+                        Ortalama: <strong id="normalAvgWeight">0 kg</strong> | 
+                        Gelir: <strong id="normalRevenue">₺0</strong>
+                    </div>
+                    <div id="normalStockAlert" style="margin-top: var(--spacing-sm); display: none;">
+                        <!-- Low stock alert will appear here -->
+                    </div>
+                    <div style="margin-top: var(--spacing-xs); font-size: 0.85rem; color: var(--text-secondary);">
+                        Kalan Stok: <strong id="normalRemainingStock">0 kg</strong> | 
+                        Min. Stok: <strong id="normalMinStock">0 kg</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">🌡️ Sıcak Ürünler</span>
+                        <span class="stat-icon">🌡️</span>
+                    </div>
+                    <div class="stat-value" id="hotTotalWeight">0 kg</div>
+                    <div class="stat-change" id="hotStats">0 gönderi</div>
+                    <div style="margin-top: var(--spacing-sm); font-size: 0.85rem; color: var(--text-secondary);">
+                        Ortalama: <strong id="hotAvgWeight">0 kg</strong> | 
+                        Gelir: <strong id="hotRevenue">₺0</strong>
+                    </div>
+                    <div id="hotStockAlert" style="margin-top: var(--spacing-sm); display: none;">
+                        <!-- Low stock alert will appear here -->
+                    </div>
+                    <div style="margin-top: var(--spacing-xs); font-size: 0.85rem; color: var(--text-secondary);">
+                        Kalan Stok: <strong id="hotRemainingStock">0 kg</strong> | 
+                        Min. Stok: <strong id="hotMinStock">0 kg</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Trends Chart -->
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">Envanter İstatistikleri</h3>
+                    <h3 class="card-title">Aylık Ağırlık Trendi (Sıcaklık Tiplerine Göre)</h3>
                 </div>
                 <div class="card-body">
-                    <p>Envanter istatistikleri buraya gelecek...</p>
+                    <div class="chart-container" id="inventoryMonthlyTrendChart">
+                        <!-- Will be filled by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Shipments by Temperature Type -->
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">❄️ Son Soğuk Ürün Gönderileri</h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Ürün</th>
+                                    <th>Ağırlık</th>
+                                    <th>Tarih</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coldShipmentsTable">
+                                <!-- Will be filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📦 Son Normal Ürün Gönderileri</h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Ürün</th>
+                                    <th>Ağırlık</th>
+                                    <th>Tarih</th>
+                                </tr>
+                            </thead>
+                            <tbody id="normalShipmentsTable">
+                                <!-- Will be filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🌡️ Son Sıcak Ürün Gönderileri</h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Ürün</th>
+                                    <th>Ağırlık</th>
+                                    <th>Tarih</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hotShipmentsTable">
+                                <!-- Will be filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div class="page" id="reportsPage">
+            <div class="card">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h3 class="card-title">Kapsamlı Raporlar</h3>
+                        <p class="card-subtitle">Tüm sistem verilerini görüntüleyin ve PDF olarak dışa aktarın</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="generatePDFReport()">
+                        📄 PDF Olarak İndir
+                    </button>
+                </div>
+                <div class="card-body">
+                    <!-- Summary Metrics -->
+                    <div class="stats-grid grid grid-4" style="margin-bottom: var(--spacing-xl);">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Toplam Gelir</span>
+                                <span class="stat-icon">💰</span>
+                            </div>
+                            <div class="stat-value" id="reportTotalRevenue">₺0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Toplam Gider</span>
+                                <span class="stat-icon">💸</span>
+                            </div>
+                            <div class="stat-value" id="reportTotalExpenses">₺0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Toplam Gönderi</span>
+                                <span class="stat-icon">📦</span>
+                            </div>
+                            <div class="stat-value" id="reportTotalShipments">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Ort. Konteyner Kullanımı</span>
+                                <span class="stat-icon">📊</span>
+                            </div>
+                            <div class="stat-value" id="reportAvgUtilization">0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Metrics -->
+                    <div class="grid grid-2" style="margin-bottom: var(--spacing-xl);">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">En Popüler Rotalar</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="popularRoutesList">
+                                    <!-- Will be filled by JS -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Toplam Kat Edilen Mesafe</h3>
+                            </div>
+                            <div class="card-body">
+                                <div style="text-align: center; padding: var(--spacing-lg);">
+                                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--primary-color);" id="reportTotalDistance">
+                                        0 km
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Report Table -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Detaylı Rapor Özeti</h3>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Metrik</th>
+                                        <th>Değer</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportDetailsTable">
+                                    <!-- Will be filled by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </main>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.plugin.standard_fonts_metrics.min.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/utils.js"></script>
     <script src="js/optimization.js"></script>

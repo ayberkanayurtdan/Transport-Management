@@ -231,6 +231,28 @@ const StorageManager = {
     return this.set(this.KEYS.INVENTORY, updated);
   },
 
+  // Envanterden stok düş (gönderi yüklendiğinde)
+  decreaseInventory(temperatureType, weight) {
+    const inventory = this.getInventoryStats();
+    if (!inventory || !inventory.inventory || !inventory.inventory[temperatureType]) {
+      return false;
+    }
+
+    const typeInventory = inventory.inventory[temperatureType];
+    const newStock = Math.max(0, (typeInventory.currentStock || 0) - weight);
+    
+    // Stok durumunu güncelle
+    const status = newStock < typeInventory.minStock ? 'Low' : 'OK';
+    
+    inventory.inventory[temperatureType] = {
+      ...typeInventory,
+      currentStock: newStock,
+      status: status
+    };
+
+    return this.set(this.KEYS.INVENTORY, inventory);
+  },
+
   // ====== FLEET İŞLEMLERİ ======
   
   getFleetData() {

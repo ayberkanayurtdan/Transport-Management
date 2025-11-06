@@ -28,6 +28,26 @@
       "Hot": 742
     }
   },
+  "inventory": {
+    "Cold": {
+      "initialStock": 20000,
+      "currentStock": 7500,
+      "minStock": 5000,
+      "status": "OK"
+    },
+    "Normal": {
+      "initialStock": 50000,
+      "currentStock": 21300,
+      "minStock": 10000,
+      "status": "OK"
+    },
+    "Hot": {
+      "initialStock": 15000,
+      "currentStock": 6100,
+      "minStock": 5000,
+      "status": "OK"
+    }
+  },
   "recentShipments": {
     "Cold": [
       {
