@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli - Transport Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>🚢 Admin Panel</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="shipments">
+                <span class="nav-icon">📦</span>
+                <span class="nav-text">Gönderiler</span>
+            </a>
+            <a href="#" class="nav-item" data-page="optimization">
+                <span class="nav-icon">🚚</span>
+                <span class="nav-text">Konteyner Opt.</span>
+            </a>
+            <a href="#" class="nav-item" data-page="fleet">
+                <span class="nav-icon">🚢</span>
+                <span class="nav-text">Filo Yönetimi</span>
+            </a>
+            <a href="#" class="nav-item" data-page="financial">
+                <span class="nav-icon">💰</span>
+                <span class="nav-text">Finansal</span>
+            </a>
+            <a href="#" class="nav-item" data-page="inventory">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Envanter</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="btn btn-secondary btn-sm" id="logoutBtn" style="width: 100%;">Çıkış Yap</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="content-header">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Genel bakış ve istatistikler</p>
+            </div>
+            <div class="user-info">
+                <span>Hoş geldin, <strong id="adminName">Admin</strong></span>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <div class="page active" id="dashboardPage">
+            <!-- Stats Grid -->
+            <div class="stats-grid grid grid-4">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Toplam Gönderi</span>
+                        <span class="stat-icon">📦</span>
+                    </div>
+                    <div class="stat-value" id="totalShipments">0</div>
+                    <div class="stat-change positive">+12% bu ay</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Aktif Konteyner</span>
+                        <span class="stat-icon">🚚</span>
+                    </div>
+                    <div class="stat-value" id="activeContainers">0</div>
+                    <div class="stat-change">Ortalama %78 dolu</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Toplam Gelir</span>
+                        <span class="stat-icon">💰</span>
+                    </div>
+                    <div class="stat-value" id="totalRevenue">₺0</div>
+                    <div class="stat-change positive">+8% bu ay</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Net Kar</span>
+                        <span class="stat-icon">📈</span>
+                    </div>
+                    <div class="stat-value" id="netProfit">₺0</div>
+                    <div class="stat-change positive">+15% bu ay</div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Son Gönderiler</h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Sipariş No</th>
+                                    <th>Müşteri</th>
+                                    <th>Varış</th>
+                                    <th>Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentShipmentsTable">
+                                <!-- Will be filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Sıcaklık Tipi Dağılımı</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <div class="temp-stats">
+                                <div class="temp-stat-item">
+                                    <div class="temp-stat-bar">
+                                        <div class="temp-stat-fill cold" id="coldBar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="temp-stat-info">
+                                        <span class="temp-badge temp-badge-cold">❄️ Soğuk</span>
+                                        <strong id="coldCount">0 gönderi</strong>
+                                    </div>
+                                </div>
+                                <div class="temp-stat-item">
+                                    <div class="temp-stat-bar">
+                                        <div class="temp-stat-fill normal" id="normalBar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="temp-stat-info">
+                                        <span class="temp-badge temp-badge-normal">📦 Normal</span>
+                                        <strong id="normalCount">0 gönderi</strong>
+                                    </div>
+                                </div>
+                                <div class="temp-stat-item">
+                                    <div class="temp-stat-bar">
+                                        <div class="temp-stat-fill hot" id="hotBar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="temp-stat-info">
+                                        <span class="temp-badge temp-badge-hot">🌡️ Sıcak</span>
+                                        <strong id="hotCount">0 gönderi</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Hızlı İşlemler</h3>
+                </div>
+                <div class="card-body">
+                    <div class="quick-actions">
+                        <button class="btn btn-primary" onclick="navigateTo('optimization')">
+                            🚚 Konteyner Optimizasyonu Çalıştır
+                        </button>
+                        <button class="btn btn-secondary" onclick="navigateTo('shipments')">
+                            📦 Tüm Gönderileri Görüntüle
+                        </button>
+                        <button class="btn btn-secondary" onclick="navigateTo('financial')">
+                            💰 Finansal Rapor Oluştur
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shipments Page -->
+        <div class="page" id="shipmentsPage">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Tüm Gönderiler</h3>
+                    <div class="card-actions">
+                        <select class="form-control" id="statusFilter" style="width: 200px;">
+                            <option value="all">Tüm Durumlar</option>
+                            <option value="Pending">Bekleyen</option>
+                            <option value="Ready">Hazır</option>
+                            <option value="In Transit">Yolda</option>
+                            <option value="Delivered">Teslim Edildi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Sipariş No</th>
+                                <th>Müşteri</th>
+                                <th>Ürün</th>
+                                <th>Tip</th>
+                                <th>Varış</th>
+                                <th>Ağırlık</th>
+                                <th>Fiyat</th>
+                                <th>Durum</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shipmentsTableBody">
+                            <!-- Will be filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optimization Page -->
+        <div class="page" id="optimizationPage">
+            <!-- Bekleyen Gönderiler -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Bekleyen Gönderiler</h3>
+                    <p class="card-subtitle">Konteynere atanmamış gönderiler</p>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-3" style="margin-bottom: 20px;">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">❄️ Soğuk</span>
+                            </div>
+                            <div class="stat-value" id="pendingCold">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">📦 Normal</span>
+                            </div>
+                            <div class="stat-value" id="pendingNormal">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">🌡️ Sıcak</span>
+                            </div>
+                            <div class="stat-value" id="pendingHot">0</div>
+                        </div>
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Sipariş No</th>
+                                <th>Ürün</th>
+                                <th>Tip</th>
+                                <th>Ağırlık</th>
+                                <th>Varış</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pendingShipmentsTable">
+                            <!-- Will be filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Optimizasyon Kontrolü -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Konteyner Optimizasyonu</h3>
+                    <p class="card-subtitle">Bekleyen gönderileri konteynerlere otomatik yerleştirin</p>
+                </div>
+                <div class="card-body">
+                    <div class="optimization-controls">
+                        <div class="optimization-info">
+                            <p><strong>First-Fit Decreasing Algoritması</strong></p>
+                            <p>Bu sistem, bekleyen gönderileri ağırlık ve sıcaklık tipine göre en verimli şekilde konteynerlere yerleştirir.</p>
+                            <ul style="margin: 10px 0 20px 20px; color: var(--text-secondary);">
+                                <li>Aynı sıcaklık tipindeki ürünler aynı konteynere</li>
+                                <li>Ağırlıkça büyük gönderiler önce yerleştirilir</li>
+                                <li>Konteyner doluluk oranı maksimize edilir</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary btn-lg" onclick="runOptimization()" id="optimizeBtn">
+                            🚚 Optimizasyonu Çalıştır
+                        </button>
+                    </div>
+
+                    <div id="optimizationResults" style="display: none; margin-top: 30px;">
+                        <!-- Results will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mevcut Konteynerler -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Mevcut Konteynerler</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Toplam Konteyner</span>
+                                <span class="stat-icon">📦</span>
+                            </div>
+                            <div class="stat-value" id="totalContainersOpt">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Ortalama Doluluk</span>
+                                <span class="stat-icon">📊</span>
+                            </div>
+                            <div class="stat-value" id="avgUtilizationOpt">0%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Hazır Konteyner</span>
+                                <span class="stat-icon">✅</span>
+                            </div>
+                            <div class="stat-value" id="readyContainersOpt">0</div>
+                        </div>
+                    </div>
+
+                    <table class="table" style="margin-top: 30px;">
+                        <thead>
+                            <tr>
+                                <th>Konteyner ID</th>
+                                <th>Tip</th>
+                                <th>Boyut</th>
+                                <th>Yük</th>
+                                <th>Doluluk</th>
+                                <th>Gönderi Sayısı</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody id="containersTableBody">
+                            <!-- Will be filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fleet Page -->
+        <div class="page" id="fleetPage">
+            <!-- Fleet Stats -->
+            <div class="grid grid-4" style="margin-bottom: 30px;">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Toplam Gemi</span>
+                        <span class="stat-icon">🚢</span>
+                    </div>
+                    <div class="stat-value" id="totalShips">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Toplam Kamyon</span>
+                        <span class="stat-icon">🚚</span>
+                    </div>
+                    <div class="stat-value" id="totalTrucks">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Aktif Sefer</span>
+                        <span class="stat-icon">📍</span>
+                    </div>
+                    <div class="stat-value" id="activeTrips">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Toplam Maliyet</span>
+                        <span class="stat-icon">💰</span>
+                    </div>
+                    <div class="stat-value" id="totalFleetCost">₺0</div>
+                </div>
+            </div>
+
+            <!-- Ships -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Gemiler 🚢</h3>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>İsim</th>
+                                <th>Kapasite</th>
+                                <th>Yakıt/km</th>
+                                <th>Mürettebat</th>
+                                <th>Bakım</th>
+                                <th>Durum</th>
+                                <th>Mevcut Yük</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shipsTableBody">
+                            <!-- Will be filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Trucks -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Kamyonlar 🚚</h3>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>İsim</th>
+                                <th>Kapasite</th>
+                                <th>Yakıt/km</th>
+                                <th>Sürücü</th>
+                                <th>Bakım</th>
+                                <th>Durum</th>
+                                <th>Mevcut Yük</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trucksTableBody">
+                            <!-- Will be filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Assign Container Modal -->
+            <div id="assignModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Konteyner Ata</h3>
+                        <button class="modal-close" onclick="closeAssignModal()">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Seçili araca atanacak konteyneri seçin:</p>
+                        <select class="form-control" id="containerSelect" style="margin-bottom: 20px;">
+                            <option value="">Konteyner seçiniz...</option>
+                        </select>
+                        
+                        <div id="selectedContainerInfo" style="display: none; padding: 15px; background: var(--gray-100); border-radius: var(--radius-md); margin-bottom: 20px;">
+                            <!-- Container info will be shown here -->
+                        </div>
+
+                        <div>
+                            <label class="form-label">Mesafe (km)</label>
+                            <input type="number" class="form-control" id="tripDistance" placeholder="Örn: 2000" min="1">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" onclick="closeAssignModal()">İptal</button>
+                        <button class="btn btn-primary" onclick="confirmAssignment()">Atama Yap</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Financial Page -->
+        <div class="page" id="financialPage">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Finansal Raporlar</h3>
+                </div>
+                <div class="card-body">
+                    <p>Finansal raporlar buraya gelecek...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Page -->
+        <div class="page" id="inventoryPage">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Envanter İstatistikleri</h3>
+                </div>
+                <div class="card-body">
+                    <p>Envanter istatistikleri buraya gelecek...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/optimization.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{
+  "ships": [
+    {
+      "id": "S001",
+      "type": "Ship",
+      "name": "BlueSea",
+      "capacity": 100000,
+      "fuelCostPerKm": 40,
+      "crewCost": 20000,
+      "maintenance": 10000,
+      "status": "Available",
+      "currentLoad": 0,
+      "assignedContainers": [],
+      "currentRoute": null
+    },
+    {
+      "id": "S002",
+      "type": "Ship",
+      "name": "OceanStar",
+      "capacity": 120000,
+      "fuelCostPerKm": 50,
+      "crewCost": 25000,
+      "maintenance": 12000,
+      "status": "Available",
+      "currentLoad": 0,
+      "assignedContainers": [],
+      "currentRoute": null
+    },
+    {
+      "id": "S003",
+      "type": "Ship",
+      "name": "AegeanWind",
+      "capacity": 90000,
+      "fuelCostPerKm": 35,
+      "crewCost": 18000,
+      "maintenance": 8000,
+      "status": "Available",
+      "currentLoad": 0,
+      "assignedContainers": [],
+      "currentRoute": null
+    }
+  ],
+  "trucks": [
+    {
+      "id": "T001",
+      "type": "Truck",
+      "name": "RoadKing",
+      "capacity": 10000,
+      "fuelCostPerKm": 8,
+      "driverCost": 3000,
+      "maintenance": 2000,
+      "status": "Available",
+      "currentLoad": 0,
+      "assignedContainers": [],
+      "currentRoute": null
+    },
+    {
+      "id": "T002",
+      "type": "Truck",
+      "name": "FastMove",
+      "capacity": 12000,
+      "fuelCostPerKm": 9,
+      "driverCost": 3500,
+      "maintenance": 2500,
+      "status": "Available",
+      "currentLoad": 0,
+      "assignedContainers": [],
+      "currentRoute": null
+    },
+    {
+      "id": "T003",
+      "type": "Truck",
+      "name": "CargoPro",
+      "capacity": 9000,
+      "fuelCostPerKm": 7,
+      "driverCost": 2800,
+      "maintenance": 2000,
+      "status": "Available",
+      "currentLoad": 0,
+      "assignedContainers": [],
+      "currentRoute": null
+    },
+    {
+      "id": "T004",
+      "type": "Truck",
+      "name": "HeavyLoad",
+      "capacity": 15000,
+      "fuelCostPerKm": 10,
+      "driverCost": 4000,
+      "maintenance": 3000,
+      "status": "Available",
+      "currentLoad": 0,
+      "assignedContainers": [],
+      "currentRoute": null
+    }
+  ],
+  "trips": []
+}

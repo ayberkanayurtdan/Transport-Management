@@ -1,0 +1,142 @@
+{
+  "shipments": [
+    {
+      "id": "SHP001",
+      "customerName": "Ali Yılmaz",
+      "customerEmail": "ali.yilmaz@email.com",
+      "productName": "Taze Yaban Mersini",
+      "temperatureType": "Normal",
+      "weight": 500,
+      "destination": {
+        "city": "Berlin",
+        "country": "Germany"
+      },
+      "containerSize": "Small",
+      "containerType": "Small-Normal",
+      "containerId": "CNT001",
+      "distance": 2061,
+      "pricePerKm": 5,
+      "totalPrice": 10305,
+      "estimatedDeliveryDays": 5,
+      "status": "Pending",
+      "createdDate": "2025-10-20T10:30:00",
+      "deliveryDate": null,
+      "imageBase64": ""
+    },
+    {
+      "id": "SHP002",
+      "customerName": "Ayşe Kaya",
+      "customerEmail": "ayse.kaya@email.com",
+      "productName": "Dondurulmuş Pizza",
+      "temperatureType": "Cold",
+      "weight": 1200,
+      "destination": {
+        "city": "Paris",
+        "country": "France"
+      },
+      "containerSize": "Medium",
+      "containerType": "Medium-Cold",
+      "containerId": "CNT002",
+      "distance": 2460,
+      "pricePerKm": 8,
+      "totalPrice": 19680,
+      "estimatedDeliveryDays": 5,
+      "status": "In Transit",
+      "createdDate": "2025-10-18T14:20:00",
+      "deliveryDate": null,
+      "imageBase64": ""
+    },
+    {
+      "id": "SHP003",
+      "customerName": "Mehmet Demir",
+      "customerEmail": "mehmet.demir@email.com",
+      "productName": "Sebze",
+      "temperatureType": "Normal",
+      "weight": 2200,
+      "destination": {
+        "city": "Amsterdam",
+        "country": "Netherlands"
+      },
+      "containerSize": "Medium",
+      "containerType": "Medium-Normal",
+      "containerId": "CNT001",
+      "distance": 2483,
+      "pricePerKm": 8,
+      "totalPrice": 19864,
+      "estimatedDeliveryDays": 5,
+      "status": "Pending",
+      "createdDate": "2025-10-21T09:15:00",
+      "deliveryDate": null,
+      "imageBase64": ""
+    },
+    {
+      "id": "SHP004",
+      "customerName": "Fatma Şahin",
+      "customerEmail": "fatma.sahin@email.com",
+      "productName": "Baklava",
+      "temperatureType": "Hot",
+      "weight": 800,
+      "destination": {
+        "city": "Rome",
+        "country": "Italy"
+      },
+      "containerSize": "Small",
+      "containerType": "Small-Hot",
+      "containerId": null,
+      "distance": 1455,
+      "pricePerKm": 5,
+      "totalPrice": 7275,
+      "estimatedDeliveryDays": 5,
+      "status": "Pending",
+      "createdDate": "2025-10-22T11:20:00",
+      "deliveryDate": null,
+      "imageBase64": ""
+    },
+    {
+      "id": "SHP005",
+      "customerName": "Ahmet Yıldız",
+      "customerEmail": "ahmet.yildiz@email.com",
+      "productName": "Dondurma",
+      "temperatureType": "Cold",
+      "weight": 1500,
+      "destination": {
+        "city": "London",
+        "country": "United Kingdom"
+      },
+      "containerSize": "Medium",
+      "containerType": "Medium-Cold",
+      "containerId": null,
+      "distance": 3012,
+      "pricePerKm": 8,
+      "totalPrice": 24096,
+      "estimatedDeliveryDays": 7,
+      "status": "Pending",
+      "createdDate": "2025-10-23T15:45:00",
+      "deliveryDate": null,
+      "imageBase64": ""
+    },
+    {
+      "id": "SHP006",
+      "customerName": "Zeynep Arslan",
+      "customerEmail": "zeynep.arslan@email.com",
+      "productName": "Kurutulmuş Meyve",
+      "temperatureType": "Hot",
+      "weight": 350,
+      "destination": {
+        "city": "Athens",
+        "country": "Greece"
+      },
+      "containerSize": "Small",
+      "containerType": "Small-Hot",
+      "containerId": null,
+      "distance": 415,
+      "pricePerKm": 5,
+      "totalPrice": 2075,
+      "estimatedDeliveryDays": 3,
+      "status": "Delivered",
+      "createdDate": "2025-10-15T08:00:00",
+      "deliveryDate": "2025-10-18T14:30:00",
+      "imageBase64": ""
+    }
+  ]
+}

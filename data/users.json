@@ -1,0 +1,40 @@
+{
+  "users": [
+    {
+      "id": "USR001",
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin",
+      "fullName": "Yönetici",
+      "email": "admin@transport.com",
+      "createdDate": "2025-01-01T00:00:00"
+    },
+    {
+      "id": "USR002",
+      "username": "ali.yilmaz",
+      "password": "customer123",
+      "role": "customer",
+      "fullName": "Ali Yılmaz",
+      "email": "ali.yilmaz@email.com",
+      "createdDate": "2025-10-15T00:00:00"
+    },
+    {
+      "id": "USR003",
+      "username": "ayse.kaya",
+      "password": "customer123",
+      "role": "customer",
+      "fullName": "Ayşe Kaya",
+      "email": "ayse.kaya@email.com",
+      "createdDate": "2025-10-10T00:00:00"
+    },
+    {
+      "id": "USR004",
+      "username": "mehmet.demir",
+      "password": "customer123",
+      "role": "customer",
+      "fullName": "Mehmet Demir",
+      "email": "mehmet.demir@email.com",
+      "createdDate": "2025-10-12T00:00:00"
+    }
+  ]
+}

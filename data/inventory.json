@@ -1,0 +1,126 @@
+{
+  "statistics": {
+    "totalShipped": {
+      "Cold": {
+        "totalWeight": 12500,
+        "shipmentCount": 15,
+        "lastUpdated": "2025-10-23T15:45:00"
+      },
+      "Normal": {
+        "totalWeight": 28700,
+        "shipmentCount": 32,
+        "lastUpdated": "2025-10-21T09:15:00"
+      },
+      "Hot": {
+        "totalWeight": 8900,
+        "shipmentCount": 12,
+        "lastUpdated": "2025-10-22T11:20:00"
+      }
+    },
+    "totalRevenue": {
+      "Cold": 245000,
+      "Normal": 398000,
+      "Hot": 156000
+    },
+    "averageWeight": {
+      "Cold": 833,
+      "Normal": 897,
+      "Hot": 742
+    }
+  },
+  "recentShipments": {
+    "Cold": [
+      {
+        "productName": "Dondurulmuş Pizza",
+        "weight": 1200,
+        "date": "2025-10-18T14:20:00"
+      },
+      {
+        "productName": "Dondurma",
+        "weight": 1500,
+        "date": "2025-10-23T15:45:00"
+      }
+    ],
+    "Normal": [
+      {
+        "productName": "Taze Yaban Mersini",
+        "weight": 500,
+        "date": "2025-10-20T10:30:00"
+      },
+      {
+        "productName": "Sebze",
+        "weight": 2200,
+        "date": "2025-10-21T09:15:00"
+      }
+    ],
+    "Hot": [
+      {
+        "productName": "Baklava",
+        "weight": 800,
+        "date": "2025-10-22T11:20:00"
+      }
+    ]
+  },
+  "monthlyTrends": [
+    {
+      "month": "2025-01",
+      "Cold": 8500,
+      "Normal": 15200,
+      "Hot": 4500
+    },
+    {
+      "month": "2025-02",
+      "Cold": 9200,
+      "Normal": 16800,
+      "Hot": 5100
+    },
+    {
+      "month": "2025-03",
+      "Cold": 10100,
+      "Normal": 18500,
+      "Hot": 5800
+    },
+    {
+      "month": "2025-04",
+      "Cold": 8900,
+      "Normal": 17200,
+      "Hot": 4900
+    },
+    {
+      "month": "2025-05",
+      "Cold": 11200,
+      "Normal": 19800,
+      "Hot": 6200
+    },
+    {
+      "month": "2025-06",
+      "Cold": 12000,
+      "Normal": 21500,
+      "Hot": 6800
+    },
+    {
+      "month": "2025-07",
+      "Cold": 13500,
+      "Normal": 23200,
+      "Hot": 7500
+    },
+    {
+      "month": "2025-08",
+      "Cold": 12800,
+      "Normal": 22100,
+      "Hot": 7200
+    },
+    {
+      "month": "2025-09",
+      "Cold": 13200,
+      "Normal": 23800,
+      "Hot": 7800
+    },
+    {
+      "month": "2025-10",
+      "Cold": 12500,
+      "Normal": 28700,
+      "Hot": 8900
+    }
+  ]
+}

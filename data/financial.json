@@ -1,0 +1,117 @@
+{
+  "financialSummary": {
+    "totalRevenue": 1200000,
+    "fleetExpenses": 253300,
+    "otherExpenses": 80000,
+    "totalExpenses": 333300,
+    "netIncome": 866700,
+    "taxRate": 0.20,
+    "tax": 173340,
+    "profitAfterTax": 693360,
+    "lastUpdated": "2025-10-25T00:00:00"
+  },
+  "revenueByMonth": [
+    {
+      "month": "2025-01",
+      "revenue": 95000,
+      "expenses": 28000,
+      "profit": 53600
+    },
+    {
+      "month": "2025-02",
+      "revenue": 105000,
+      "expenses": 31000,
+      "profit": 59200
+    },
+    {
+      "month": "2025-03",
+      "revenue": 110000,
+      "expenses": 29500,
+      "profit": 64400
+    },
+    {
+      "month": "2025-04",
+      "revenue": 98000,
+      "expenses": 27800,
+      "profit": 56160
+    },
+    {
+      "month": "2025-05",
+      "revenue": 115000,
+      "expenses": 33000,
+      "profit": 65600
+    },
+    {
+      "month": "2025-06",
+      "revenue": 120000,
+      "expenses": 35000,
+      "profit": 68000
+    },
+    {
+      "month": "2025-07",
+      "revenue": 125000,
+      "expenses": 34000,
+      "profit": 72800
+    },
+    {
+      "month": "2025-08",
+      "revenue": 118000,
+      "expenses": 32000,
+      "profit": 68800
+    },
+    {
+      "month": "2025-09",
+      "revenue": 122000,
+      "expenses": 33500,
+      "profit": 70800
+    },
+    {
+      "month": "2025-10",
+      "revenue": 92000,
+      "expenses": 29500,
+      "profit": 50000
+    }
+  ],
+  "expenses": [
+    {
+      "id": "EXP001",
+      "category": "Fleet",
+      "description": "BlueSea - Paris seferi",
+      "amount": 142000,
+      "date": "2025-10-18",
+      "vehicleId": "S001"
+    },
+    {
+      "id": "EXP002",
+      "category": "Fleet",
+      "description": "RoadKing - Yerel teslimat",
+      "amount": 5800,
+      "date": "2025-10-20",
+      "vehicleId": "T001"
+    },
+    {
+      "id": "EXP003",
+      "category": "Maintenance",
+      "description": "Genel bakım ve onarım",
+      "amount": 25000,
+      "date": "2025-10-15",
+      "vehicleId": null
+    },
+    {
+      "id": "EXP004",
+      "category": "Office",
+      "description": "Ofis kira ve faturalar",
+      "amount": 30000,
+      "date": "2025-10-01",
+      "vehicleId": null
+    },
+    {
+      "id": "EXP005",
+      "category": "Salaries",
+      "description": "Personel maaşları",
+      "amount": 25000,
+      "date": "2025-10-01",
+      "vehicleId": null
+    }
+  ]
+}

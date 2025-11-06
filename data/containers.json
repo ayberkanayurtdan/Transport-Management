@@ -1,0 +1,149 @@
+{
+  "containerTypes": {
+    "Small-Cold": {
+      "size": "Small",
+      "temperatureType": "Cold",
+      "capacity": 2000,
+      "pricePerKm": 5,
+      "description": "Küçük soğuk konteyner",
+      "icon": "❄️"
+    },
+    "Small-Normal": {
+      "size": "Small",
+      "temperatureType": "Normal",
+      "capacity": 2000,
+      "pricePerKm": 5,
+      "description": "Küçük normal konteyner",
+      "icon": "📦"
+    },
+    "Small-Hot": {
+      "size": "Small",
+      "temperatureType": "Hot",
+      "capacity": 2000,
+      "pricePerKm": 5,
+      "description": "Küçük sıcak konteyner",
+      "icon": "🌡️"
+    },
+    "Medium-Cold": {
+      "size": "Medium",
+      "temperatureType": "Cold",
+      "capacity": 5000,
+      "pricePerKm": 8,
+      "description": "Orta soğuk konteyner",
+      "icon": "❄️"
+    },
+    "Medium-Normal": {
+      "size": "Medium",
+      "temperatureType": "Normal",
+      "capacity": 5000,
+      "pricePerKm": 8,
+      "description": "Orta normal konteyner",
+      "icon": "📦"
+    },
+    "Medium-Hot": {
+      "size": "Medium",
+      "temperatureType": "Hot",
+      "capacity": 5000,
+      "pricePerKm": 8,
+      "description": "Orta sıcak konteyner",
+      "icon": "🌡️"
+    },
+    "Large-Cold": {
+      "size": "Large",
+      "temperatureType": "Cold",
+      "capacity": 10000,
+      "pricePerKm": 12,
+      "description": "Büyük soğuk konteyner",
+      "icon": "❄️"
+    },
+    "Large-Normal": {
+      "size": "Large",
+      "temperatureType": "Normal",
+      "capacity": 10000,
+      "pricePerKm": 12,
+      "description": "Büyük normal konteyner",
+      "icon": "📦"
+    },
+    "Large-Hot": {
+      "size": "Large",
+      "temperatureType": "Hot",
+      "capacity": 10000,
+      "pricePerKm": 12,
+      "description": "Büyük sıcak konteyner",
+      "icon": "🌡️"
+    }
+  },
+  "activeContainers": [
+    {
+      "id": "CNT001",
+      "containerType": "Large-Normal",
+      "size": "Large",
+      "temperatureType": "Normal",
+      "capacity": 10000,
+      "currentLoad": 2700,
+      "remainingCapacity": 7300,
+      "utilizationRate": 27,
+      "status": "Ready",
+      "shipments": ["SHP001", "SHP003"],
+      "assignedVehicle": null,
+      "createdDate": "2025-10-20T08:00:00"
+    },
+    {
+      "id": "CNT002",
+      "containerType": "Medium-Cold",
+      "size": "Medium",
+      "temperatureType": "Cold",
+      "capacity": 5000,
+      "currentLoad": 1200,
+      "remainingCapacity": 3800,
+      "utilizationRate": 24,
+      "status": "In Transit",
+      "shipments": ["SHP002"],
+      "assignedVehicle": "S001",
+      "createdDate": "2025-10-18T10:00:00"
+    }
+  ],
+  "containerStatistics": {
+    "totalCreated": 145,
+    "currentActive": 42,
+    "averageUtilization": 78,
+    "byType": {
+      "Small-Cold": {
+        "created": 28,
+        "avgUtilization": 82
+      },
+      "Small-Normal": {
+        "created": 35,
+        "avgUtilization": 75
+      },
+      "Small-Hot": {
+        "created": 18,
+        "avgUtilization": 68
+      },
+      "Medium-Cold": {
+        "created": 22,
+        "avgUtilization": 80
+      },
+      "Medium-Normal": {
+        "created": 25,
+        "avgUtilization": 79
+      },
+      "Medium-Hot": {
+        "created": 12,
+        "avgUtilization": 70
+      },
+      "Large-Cold": {
+        "created": 3,
+        "avgUtilization": 85
+      },
+      "Large-Normal": {
+        "created": 1,
+        "avgUtilization": 27
+      },
+      "Large-Hot": {
+        "created": 1,
+        "avgUtilization": 90
+      }
+    }
+  }
+}

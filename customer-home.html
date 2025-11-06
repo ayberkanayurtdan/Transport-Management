@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Müşteri Paneli - Transport Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/customer.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h2>🚢 Transport System</h2>
+            </div>
+            <div class="navbar-menu">
+                <span class="user-info">Hoş geldin, <strong id="userName"></strong></span>
+                <button class="btn btn-secondary btn-sm" id="logoutBtn">Çıkış Yap</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1>Dünya Çapında Güvenli Taşımacılık</h1>
+            <p>Ürünlerinizi Muğla'dan dünyanın her yerine güvenle gönderin</p>
+        </section>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid grid grid-3">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <h3 id="totalShipments">0</h3>
+                    <p>Toplam Gönderim</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚚</div>
+                <div class="stat-info">
+                    <h3 id="pendingShipments">0</h3>
+                    <p>Bekleyen</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <h3 id="deliveredShipments">0</h3>
+                    <p>Teslim Edildi</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="create">📦 Yeni Gönderi</button>
+            <button class="tab-btn" data-tab="track">🔍 Takip Et</button>
+            <button class="tab-btn" data-tab="history">📋 Geçmiş</button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="tab-content">
+            <!-- Create Shipment Tab -->
+            <div class="tab-pane active" id="createTab">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Yeni Gönderi Oluştur</h3>
+                        <p class="card-subtitle">Ürün detaylarını girin ve fiyat teklifi alın</p>
+                    </div>
+                    <div class="card-body">
+                        <form id="shipmentForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Ürün Adı</label>
+                                    <input type="text" class="form-control" id="productName" required placeholder="Örn: Taze Yaban Mersini">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Sıcaklık Tipi</label>
+                                    <select class="form-control" id="temperatureType" required>
+                                        <option value="">Seçiniz...</option>
+                                        <option value="Cold">❄️ Soğuk (-18°C ile 0°C)</option>
+                                        <option value="Normal">📦 Normal (0°C ile 15°C)</option>
+                                        <option value="Hot">🌡️ Sıcak (15°C ile 25°C)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Ağırlık (kg)</label>
+                                    <input type="number" class="form-control" id="weight" required min="1" placeholder="Örn: 500">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Konteyner Boyutu</label>
+                                    <select class="form-control" id="containerSize" required>
+                                        <option value="">Seçiniz...</option>
+                                        <option value="Small">Küçük (2,000 kg - 5₺/km)</option>
+                                        <option value="Medium">Orta (5,000 kg - 8₺/km)</option>
+                                        <option value="Large">Büyük (10,000 kg - 12₺/km)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Ülke</label>
+                                    <select class="form-control" id="country" required>
+                                        <option value="">Seçiniz...</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Şehir</label>
+                                    <input type="text" class="form-control" id="city" required placeholder="Örn: Berlin">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="calculateBtn">💰 Fiyat Hesapla</button>
+                                <button type="submit" class="btn btn-primary" id="submitBtn" disabled>📤 Gönderi Oluştur</button>
+                            </div>
+                        </form>
+
+                        <!-- Price Result -->
+                        <div class="price-result" id="priceResult" style="display: none;">
+                            <div class="price-header">
+                                <h4>Fiyat Özeti</h4>
+                            </div>
+                            <div class="price-details">
+                                <div class="price-item">
+                                    <span>Mesafe:</span>
+                                    <strong id="resultDistance">-</strong>
+                                </div>
+                                <div class="price-item">
+                                    <span>Birim Fiyat:</span>
+                                    <strong id="resultPricePerKm">-</strong>
+                                </div>
+                                <div class="price-item">
+                                    <span>Tahmini Teslimat:</span>
+                                    <strong id="resultDelivery">-</strong>
+                                </div>
+                                <div class="price-item total">
+                                    <span>Toplam Fiyat:</span>
+                                    <strong id="resultTotal">-</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Track Shipment Tab -->
+            <div class="tab-pane" id="trackTab">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Gönderi Takibi</h3>
+                        <p class="card-subtitle">Sipariş numaranızı girerek gönderinizi takip edin</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="track-form">
+                            <input type="text" class="form-control" id="trackingId" placeholder="Örn: SHP001">
+                            <button class="btn btn-primary" id="trackBtn">🔍 Takip Et</button>
+                        </div>
+
+                        <div class="tracking-result" id="trackingResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div class="tab-pane" id="historyTab">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Gönderim Geçmişi</h3>
+                        <p class="card-subtitle">Tüm gönderilerinizi görüntüleyin</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Sipariş No</th>
+                                        <th>Ürün</th>
+                                        <th>Varış</th>
+                                        <th>Ağırlık</th>
+                                        <th>Fiyat</th>
+                                        <th>Durum</th>
+                                        <th>Tarih</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody">
+                                    <!-- Table rows will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/customer.js"></script>
+</body>
+</html>

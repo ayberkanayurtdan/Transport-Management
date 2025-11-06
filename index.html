@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Management System - Login</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Rol Seçimi -->
+        <div class="role-selector">
+            <button class="role-btn active" data-role="customer">
+                <span class="role-icon">👤</span>
+                Müşteri
+            </button>
+            <button class="role-btn" data-role="admin">
+                <span class="role-icon">🔧</span>
+                Admin
+            </button>
+        </div>
+
+        <!-- Login Formu -->
+        <div class="login-content">
+            <div class="login-header">
+                <h1 id="loginTitle">Müşteri Girişi</h1>
+                <p id="loginSubtitle">Hesabınıza giriş yapın</p>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Kullanıcı Adı</label>
+                    <input type="text" id="username" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" required autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="login-btn">Giriş Yap</button>
+            </form>
+
+            <!-- Demo Bilgileri -->
+            <div class="demo-info">
+                <strong>Demo Hesaplar:</strong><br>
+                <div id="demoAccounts" style="margin-top: 8px;">
+                    Müşteri: <strong>ali.yilmaz</strong> / customer123
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script>
+        // Rol değiştirme
+        const roleBtns = document.querySelectorAll('.role-btn');
+        const loginTitle = document.getElementById('loginTitle');
+        const loginSubtitle = document.getElementById('loginSubtitle');
+        const demoAccounts = document.getElementById('demoAccounts');
+        let currentRole = 'customer';
+
+        roleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                roleBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentRole = btn.dataset.role;
+
+                if (currentRole === 'admin') {
+                    loginTitle.textContent = 'Admin Girişi';
+                    loginSubtitle.textContent = 'Yönetim paneline giriş yapın';
+                    demoAccounts.innerHTML = 'Admin: <strong>admin</strong> / admin123';
+                } else {
+                    loginTitle.textContent = 'Müşteri Girişi';
+                    loginSubtitle.textContent = 'Hesabınıza giriş yapın';
+                    demoAccounts.innerHTML = 'Müşteri: <strong>ali.yilmaz</strong> / customer123';
+                }
+            });
+        });
+
+        // Login formu
+        const loginForm = document.getElementById('loginForm');
+        const errorMessage = document.getElementById('errorMessage');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Kullanıcı kontrolü
+            const user = StorageManager.getUserByUsername(username);
+
+            if (!user) {
+                showError('Kullanıcı bulunamadı!');
+                return;
+            }
+
+            if (user.password !== password) {
+                showError('Şifre hatalı!');
+                return;
+            }
+
+            if (user.role !== currentRole) {
+                showError(`Bu kullanıcı ${currentRole === 'admin' ? 'admin' : 'müşteri'} değil!`);
+                return;
+            }
+
+            // Başarılı giriş
+            StorageManager.setCurrentUser(user);
+
+            // Yönlendirme
+            if (user.role === 'admin') {
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                window.location.href = 'customer-home.html';
+            }
+        });
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            setTimeout(() => {
+                errorMessage.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
